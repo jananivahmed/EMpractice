@@ -1,0 +1,46 @@
+# Practice library: one entry per topic.
+# tier 1 = highest risk / rarest -> resurfaces most often (every ~3 weeks)
+# tier 2 = every ~5 weeks, tier 3 = every ~9 weeks
+# origin: "you" = requested by you, "suggested" = proposed by Claude; delete or set status: paused to drop one
+# modes: walkthrough = procedure steps / recall; case = scenario with decisions
+topics:
+  # ---------- Airway ----------
+  - {id: difficult-airway, title: "Difficult airway: plan A-B-C-D", domain: airway, tier: 1, modes: [case, walkthrough], origin: you, keywords: ["difficult airway", "videolaryngoscopy", "bougie", "failed airway"]}
+  - {id: cricothyrotomy, title: "Surgical cricothyrotomy", domain: airway, tier: 1, modes: [walkthrough, case], origin: you, keywords: ["cricothyrotomy", "front of neck access", "scalpel bougie"]}
+  - {id: physiologically-difficult-airway, title: "Physiologically difficult airway: shock, hypoxemia, RV failure", domain: airway, tier: 1, modes: [case, walkthrough], origin: suggested, keywords: ["physiologically difficult airway", "peri-intubation arrest", "hemodynamically neutral intubation", "shock index"]}
+  - {id: rsi-preoxygenation, title: "RSI: preoxygenation, drugs and delayed sequence", domain: airway, tier: 2, modes: [case, walkthrough], origin: suggested, keywords: ["rapid sequence intubation", "preoxygenation", "delayed sequence intubation", "ketamine rocuronium"]}
+  # ---------- Resuscitation / rhythm ----------
+  - {id: tachyarrhythmias, title: "Tachyarrhythmias: unstable vs stable", domain: resus, tier: 1, modes: [case, walkthrough], origin: you, keywords: ["supraventricular tachycardia", "ventricular tachycardia", "atrial fibrillation rapid", "cardioversion"]}
+  - {id: bradyarrhythmias, title: "Bradycardia and heart block", domain: resus, tier: 1, modes: [case, walkthrough], origin: you, keywords: ["bradycardia", "heart block", "atropine", "transcutaneous pacing"]}
+  - {id: transvenous-pacing, title: "Transvenous pacing", domain: resus, tier: 1, modes: [walkthrough, case], origin: you, keywords: ["transvenous pacing", "temporary pacemaker"]}
+  - {id: cardiac-arrest, title: "Adult cardiac arrest (ACLS)", domain: resus, tier: 1, modes: [case, walkthrough], origin: you, keywords: ["cardiac arrest", "ACLS", "ROSC", "ECPR"]}
+  # ---------- Procedures ----------
+  - {id: chest-tube, title: "Chest tube placement", domain: procedure, tier: 1, modes: [walkthrough, case], origin: you, keywords: ["chest tube", "tube thoracostomy", "pneumothorax", "hemothorax"]}
+  - {id: lateral-canthotomy, title: "Lateral canthotomy and cantholysis", domain: procedure, tier: 1, modes: [walkthrough, case], origin: you, keywords: ["lateral canthotomy", "orbital compartment syndrome", "retrobulbar hematoma"]}
+  - {id: shoulder-reduction, title: "Shoulder dislocation reduction", domain: procedure, tier: 2, modes: [walkthrough, case], origin: you, keywords: ["shoulder dislocation reduction", "glenohumeral"]}
+  - {id: hip-reduction, title: "Hip dislocation reduction", domain: procedure, tier: 1, modes: [walkthrough, case], origin: you, keywords: ["hip dislocation", "prosthetic hip dislocation"]}
+  - {id: elbow-knee-ankle-reduction, title: "Elbow, knee and ankle dislocations", domain: procedure, tier: 2, modes: [walkthrough, case], origin: you, keywords: ["knee dislocation", "elbow dislocation", "ankle dislocation", "vascular injury"]}
+  - {id: dental-blocks, title: "Dental nerve blocks", domain: procedure, tier: 2, modes: [walkthrough, case], origin: you, keywords: ["dental block", "inferior alveolar", "infraorbital", "mental nerve block"]}
+  - {id: pericardiocentesis, title: "Pericardiocentesis and tamponade", domain: procedure, tier: 1, modes: [walkthrough, case], origin: suggested, keywords: ["pericardiocentesis", "cardiac tamponade"]}
+  - {id: resuscitative-thoracotomy, title: "Resuscitative thoracotomy", domain: procedure, tier: 1, modes: [case, walkthrough], origin: suggested, keywords: ["resuscitative thoracotomy", "REBOA", "traumatic arrest"]}
+  - {id: perimortem-cesarean, title: "Perimortem cesarean delivery", domain: procedure, tier: 1, modes: [case, walkthrough], origin: suggested, keywords: ["perimortem cesarean", "maternal cardiac arrest"]}
+  # ---------- High-risk / frequently published pathology ----------
+  - {id: status-epilepticus, title: "Status epilepticus", domain: pathology, tier: 2, modes: [case], origin: you, keywords: ["status epilepticus", "benzodiazepine seizure", "second-line antiseizure"]}
+  - {id: severe-asthma, title: "Severe asthma exacerbation", domain: pathology, tier: 2, modes: [case], origin: you, keywords: ["severe asthma", "status asthmaticus", "magnesium asthma"]}
+  - {id: copd-exacerbation, title: "COPD exacerbation and NIV", domain: pathology, tier: 2, modes: [case], origin: you, keywords: ["COPD exacerbation", "noninvasive ventilation", "BiPAP"]}
+  - {id: acute-heart-failure, title: "Acute decompensated heart failure", domain: pathology, tier: 2, modes: [case], origin: you, keywords: ["acute heart failure", "cardiogenic pulmonary edema", "SCAPE"]}
+  - {id: massive-pe, title: "High-risk pulmonary embolism", domain: pathology, tier: 2, modes: [case], origin: suggested, keywords: ["pulmonary embolism", "thrombolysis", "submassive"]}
+  - {id: anaphylaxis, title: "Anaphylaxis (including refractory)", domain: pathology, tier: 2, modes: [case], origin: suggested, keywords: ["anaphylaxis", "epinephrine infusion"]}
+  - {id: severe-hyperkalemia, title: "Severe hyperkalemia", domain: pathology, tier: 2, modes: [case], origin: suggested, keywords: ["hyperkalemia", "calcium", "ECG hyperkalemia"]}
+  - {id: aortic-syndromes, title: "Acute aortic syndromes", domain: pathology, tier: 2, modes: [case], origin: suggested, keywords: ["aortic dissection", "ruptured aneurysm"]}
+  - {id: toxic-emergencies, title: "Life-threatening overdoses (CCB, BB, opioid, sympathomimetic)", domain: pathology, tier: 2, modes: [case], origin: suggested, keywords: ["calcium channel blocker overdose", "beta blocker overdose", "lipid emulsion", "high-dose insulin"]}
+  - {id: obstetric-emergencies, title: "Eclampsia and postpartum hemorrhage", domain: pathology, tier: 2, modes: [case], origin: suggested, keywords: ["eclampsia", "postpartum hemorrhage", "magnesium sulfate"]}
+  # ---------- Ventilator management by condition (added at your request) ----------
+  - {id: vent-initial-settings, title: "Ventilator: initial settings after intubation", domain: ventilator, tier: 2, modes: [case], origin: you, keywords: ["initial ventilator settings", "lung protective ventilation", "tidal volume predicted body weight"]}
+  - {id: vent-ards, title: "Ventilator: ARDS and refractory hypoxemia", domain: ventilator, tier: 2, modes: [case], origin: you, keywords: ["ARDS ventilation", "PEEP", "prone positioning", "driving pressure"]}
+  - {id: vent-obstructive, title: "Ventilator: severe asthma and COPD (auto-PEEP)", domain: ventilator, tier: 1, modes: [case], origin: you, keywords: ["auto-PEEP", "dynamic hyperinflation", "intubated asthma", "ventilator COPD"]}
+  - {id: vent-metabolic-acidosis, title: "Ventilator: severe metabolic acidosis (DKA, salicylate)", domain: ventilator, tier: 1, modes: [case], origin: you, keywords: ["intubation DKA", "salicylate intubation", "minute ventilation acidosis"]}
+  - {id: vent-neuro, title: "Ventilator: brain injury, status epilepticus, post-ROSC", domain: ventilator, tier: 2, modes: [case], origin: you, keywords: ["traumatic brain injury ventilation", "PaCO2 target", "post-ROSC ventilation oxygen target"]}
+  - {id: vent-rv-failure, title: "Ventilator: high-risk PE and RV failure", domain: ventilator, tier: 2, modes: [case], origin: you, keywords: ["right ventricular failure ventilator", "PE intubation", "PEEP right heart"]}
+  - {id: vent-troubleshooting, title: "Ventilator alarms and sudden deterioration", domain: ventilator, tier: 1, modes: [case, walkthrough], origin: you, keywords: ["ventilator alarm", "high peak pressure", "DOPE mnemonic", "plateau pressure"]}
+  - {id: vent-niv-hfnc, title: "NIV and high-flow oxygen: when to escalate", domain: ventilator, tier: 2, modes: [case], origin: you, keywords: ["noninvasive ventilation failure", "high flow nasal cannula", "ROX index"]}

@@ -1,0 +1,31 @@
+name: weekly-intake
+on:
+  schedule:
+    - cron: "0 7 * * 0"   # Sundays
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Collect candidates from APPROVED sources only
+        run: python intake.py
+      - name: Open review issue (GitHub notifies you)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(ls review/*.md | tail -1)
+          gh issue create --title "Weekly review $(date +%F)" --body-file "$f"
+      - name: Save seen-list and review file
+        run: |
+          git config user.name "em-ready-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add seen.json review
+          git diff --cached --quiet || git commit -m "Weekly intake"
+          git push

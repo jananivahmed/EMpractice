@@ -1,0 +1,41 @@
+name: record-rating
+# Opening an issue titled "rate <topic-id> <nailed|shaky|missed>" (the site's "Send to the schedule" link)
+# updates state.json. Only issues opened by the repository owner are honoured.
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  rate:
+    if: github.actor == github.repository_owner && startsWith(github.event.issue.title, 'rate ')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Apply rating
+        env:
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          python - <<'PY'
+          import os, re, sys, scheduler
+          m = re.fullmatch(r"rate ([a-z0-9-]+) (nailed|shaky|missed)", os.environ["TITLE"].strip())
+          ids = {t["id"] for t in scheduler.load_topics()}
+          if not m or m.group(1) not in ids:
+              sys.exit("Unrecognised rating request")
+          scheduler.rate(m.group(1), m.group(2))
+          print("rated", m.groups())
+          PY
+      - name: Commit and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "em-ready-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || git commit -m "Rating from issue #${{ github.event.issue.number }}"
+          git pull --rebase && git push
+          gh issue close ${{ github.event.issue.number }} --comment "Rating recorded." 

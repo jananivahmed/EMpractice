@@ -1,0 +1,30 @@
+# Source registry. NOTHING is pulled unless status is "approved".
+# New candidates the weekly job finds are listed under "proposed" for your OK first.
+# feed_verified is false until intake.py --check-feeds has confirmed the feed responds.
+sources:
+  # --- FOAMed blogs/podcasts ---
+  - {id: emcrit, name: "EMCrit / PulmCrit", type: rss, feed: "https://emcrit.org/feed/", strengths: "resuscitation, airway, critical care", status: approved, feed_verified: false}
+  - {id: rebelem, name: "REBEL EM", type: rss, feed: "https://rebelem.com/feed/", strengths: "evidence reviews with one-page summaries", status: approved, feed_verified: false}
+  - {id: litfl, name: "Life in the Fast Lane (incl. Own the Airway)", type: rss, feed: "https://litfl.com/feed/", strengths: "ECG, procedures, airway, toxicology", status: approved, feed_verified: false}
+  - {id: emdocs, name: "emDocs", type: rss, feed: "https://www.emdocs.net/feed/", strengths: "pathology reviews, procedures", status: approved, feed_verified: false}
+  - {id: aliem, name: "ALiEM (incl. AIR series)", type: rss, feed: "https://www.aliem.com/feed/", strengths: "curated, graded resources; procedures", status: approved, feed_verified: false}
+  - {id: first10em, name: "First10EM", type: rss, feed: "https://first10em.com/feed/", strengths: "critical appraisal of evidence", status: approved, feed_verified: false}
+  - {id: stemlyns, name: "St Emlyn's", type: rss, feed: "https://www.stemlynsblog.org/feed/", strengths: "UK/EU perspective, trauma, resus", status: approved, feed_verified: false}
+  - {id: emcases, name: "EM Cases", type: rss, feed: "https://emergencymedicinecases.com/feed/", strengths: "case-based podcasts and summaries", status: approved, feed_verified: false}
+  # --- Literature ---
+  - {id: pubmed, name: "PubMed (guidelines, SRs, RCTs per topic)", type: pubmed, status: approved, note: "queries built from topic keywords; publication types limited to guidelines, systematic reviews, RCTs"}
+  # --- Guideline anchors (checked manually / by link, not by feed) ---
+  - {id: aha, name: "AHA Guidelines (ACLS/CPR)", type: guideline, status: approved, topics: [cardiac-arrest, tachyarrhythmias, bradyarrhythmias]}
+  - {id: erc, name: "ERC Guidelines", type: guideline, status: approved, topics: [cardiac-arrest, perimortem-cesarean]}
+  - {id: das, name: "Difficult Airway Society guidelines", type: guideline, status: approved, topics: [difficult-airway, cricothyrotomy]}
+  - {id: gina-gold, name: "GINA (asthma) and GOLD (COPD) reports", type: guideline, status: approved, topics: [severe-asthma, copd-exacerbation]}
+  - {id: ncs-aes, name: "Neurocritical Care Society / AES status epilepticus guidance", type: guideline, status: approved, topics: [status-epilepticus]}
+  - {id: esc-hf, name: "ESC / AHA heart failure guidelines", type: guideline, status: approved, topics: [acute-heart-failure]}
+  - {id: acep, name: "ACEP clinical policies", type: guideline, status: candidate}
+  - {id: aast-hemothorax, name: "AAST massive hemothorax review (Dente)", type: guideline, status: approved, topics: [chest-tube, resuscitative-thoracotomy]}
+  - {id: weingart-annals, name: "Weingart, Managing initial mechanical ventilation in the ED (Ann Emerg Med)", type: review, status: approved, topics: [vent-initial-settings, vent-obstructive, vent-metabolic-acidosis]}
+  - {id: msd-manual-procedures, name: "MSD/Merck Manual Professional: How to reduce dislocations", type: reference, status: approved, topics: [shoulder-reduction, hip-reduction, elbow-knee-ankle-reduction]}
+  - {id: wikem, name: "WikEM procedure pages (nerve blocks)", type: reference, status: approved, topics: [dental-blocks]}
+# Found while researching; NOT used or pulled until you approve.
+proposed:
+  - {id: rcuk-2025, name: "Resuscitation Council UK 2025 guidelines (ERC-based)", why: "carries ERC 2025 ALS detail incl. doses; ERC full text was not reachable", url: "https://www.resus.org.uk/library/2025-resuscitation-guidelines/adult-advanced-life-support-guidelines"}
