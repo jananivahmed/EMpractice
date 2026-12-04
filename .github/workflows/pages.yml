@@ -1,0 +1,39 @@
+name: publish-site
+on:
+  schedule:
+    - cron: "30 4 * * *"
+    - cron: "30 5 * * *"
+  push:
+    branches: [main]
+    paths: ["content/**", "topics.yaml", "build_site.py", "app.js", "drillparse.py", "today.py", ".github/workflows/pages.yml"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: {group: pages, cancel-in-progress: false}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Pick today's topic (scheduled and manual runs)
+        if: github.event_name != 'push'
+        run: python today.py
+      - name: Save progress
+        run: |
+          git config user.name "em-ready-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state.json today.json || true
+          git diff --cached --quiet || git commit -m "Daily topic"
+          git push || true
+      - run: python build_site.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: docs}
+      - id: deploy
+        uses: actions/deploy-pages@v4
